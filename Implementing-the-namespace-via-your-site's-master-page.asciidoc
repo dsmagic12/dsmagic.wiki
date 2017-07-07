@@ -1,14 +1,21 @@
 The recommended way to implement the code is by adding it to your site's master page. This will allow the code to load on each page of your site, enabling you to easily take advantage of the configuration user interface.
 
-<ol>
-<li>Download a copy of oslo.master from your top-level site's master page gallery; open it in a text editor</li>
-<li>Jump to the end of the find and you should see something like this:<quote>	&lt;SharePoint:ScriptBlock runat=&quot;server&quot;&gt;
-		var g_Workspace = &quot;s4-workspace&quot;;
-	&lt;/SharePoint:ScriptBlock&gt;
-&lt;/body&gt;
-&lt;/SharePoint:SPHtmlTag&gt;
-</quote></li>
-<li>Insert the following code just before the &lt;/body&gt; tag
+* Download a copy of oslo.master from your top-level site's master page gallery; open it in a text editor
+* Jump to the end of the find and you should see something like this:
+[source,html]
+----
+</SharePoint:SharePointForm>
+	<SharePoint:AjaxDelta id="DeltaPlaceHolderUtilityContent" runat="server">
+		<asp:ContentPlaceHolder id="PlaceHolderUtilityContent" runat="server"/>
+	</SharePoint:AjaxDelta>
+	<SharePoint:ScriptBlock runat="server">
+		var g_Workspace = "s4-workspace";
+	</SharePoint:ScriptBlock>
+</body>
+----
+* Insert the following code just before the end of the body tag
+[source,html]
+----
     <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
     <script type="text/javascript" defer="defer">
     	var siteRoot = '//'+ window.location.host + _spPageContextInfo.webServerRelativeUrl;
@@ -47,4 +54,4 @@ The recommended way to implement the code is by adding it to your site's master 
     		}, 200);
     </script>
     <![endif]-->
-</li>
+----
